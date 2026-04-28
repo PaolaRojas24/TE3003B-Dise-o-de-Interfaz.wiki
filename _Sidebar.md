@@ -1,0 +1,6 @@
+[Reporte Módulo 4](Home)
+* [Interfaz](Interfaz)
+* [Función 1: Control del robot](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/wiki/Funci%C3%B3n-1:-Control-del-robot)
+* [Función 2: Trazo de figuras](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/wiki/Funci%C3%B3n-2:-Trazo-de-figuras)
+* [Función 3: Dibujo a partir de gcode](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/wiki/Funci%C3%B3n-3:-Dibujo-a-partir-de-gcode)
+* [Función 4:](Función 4)
