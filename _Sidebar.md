@@ -3,4 +3,4 @@
 * [Función 1: Control del robot](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/wiki/Funci%C3%B3n-1:-Control-del-robot)
 * [Función 2: Trazo de figuras](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/wiki/Funci%C3%B3n-2:-Trazo-de-figuras)
 * [Función 3: Dibujo a partir de gcode](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/wiki/Funci%C3%B3n-3:-Dibujo-a-partir-de-gcode)
-* [Función 4:](Función 4)
+* [Función 4: Reconocimiento de figuras a través de cámara](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/wiki/Funci%C3%B3n-4:-Reconocimiento-de-figuras-a-trav%C3%A9s-de-c%C3%A1mara)
