@@ -179,7 +179,6 @@ self.ui.bt_trazo.clicked.connect(self.detener_camara)
 
 **4. `actualizar_frame(imagen)`** — recibe el `QImage` emitido por cualquiera de los dos hilos y lo escala al tamaño del `lbl_camara` manteniendo la proporción.
 
----
 
 ### Diagrama de estados
 
@@ -192,5 +191,8 @@ bt_control/etc   →  detener_camara() → para ambos hilos
 ```
 
 <h1>Resultados</h1>
+Antes de ver el video de resultados, es importante tomar en cuenta como se encuentran colocados los elementos los cuales se muestran en la Figura 1.
+
+
 
 [Ver video en YouTube](https://youtu.be/0PdoeNe1Udw)
