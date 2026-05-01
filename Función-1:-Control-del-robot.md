@@ -11,6 +11,29 @@ La primera función de la interfaz es el manejo manual de la posición del End E
 
 ## Código
 
+### Llamado al Main
+
+Cada uno de los 6 botones de movimient, está conectado a métodos del hilo de control:
+
+```python
+self.ui.pushButton.clicked.connect(  lambda: self.hilo_ctrl.mover("x", -DELTA))
+self.ui.pushButton_2.clicked.connect(lambda: self.hilo_ctrl.mover("x", +DELTA))
+self.ui.pushButton_4.clicked.connect(lambda: self.hilo_ctrl.mover("y", -DELTA))
+self.ui.pushButton_3.clicked.connect(lambda: self.hilo_ctrl.mover("y", +DELTA))
+self.ui.pushButton_5.clicked.connect(lambda: self.hilo_ctrl.mover("z", +DELTA))
+self.ui.pushButton_6.clicked.connect(lambda: self.hilo_ctrl.mover("z", -DELTA))
+...
+```
+
+| Botón          | Acción   | Método invocado          |
+|----------------|----------|--------------------------|
+| `pushButton`   | Mover −X | `mover("x", -DELTA)`     |
+| `pushButton_2` | Mover +X | `mover("x", +DELTA)`     |
+| `pushButton_4` | Mover −Y | `mover("y", -DELTA)`     |
+| `pushButton_3` | Mover +Y | `mover("y", +DELTA)`     |
+| `pushButton_5` | Mover +Z | `mover("z", +DELTA)`     |
+| `pushButton_6` | Mover −Z | `mover("z", -DELTA)`     |
+
 ### Variables base
 
 Primero se definen las variables base para el manejo del robot:
