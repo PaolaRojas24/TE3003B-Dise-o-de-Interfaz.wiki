@@ -1,4 +1,4 @@
-## Control de Posición del End Effector
+# Control de Posición del End Effector
 
 La primera función de la interfaz es el manejo manual de la posición del End Effector. Para ello se crearon **6 botones** en la interfaz, dos por cada eje (`+` y `-`), que permiten mover el efector final a lo largo de los ejes **X**, **Y** y **Z**.
 
@@ -9,36 +9,9 @@ La primera función de la interfaz es el manejo manual de la posición del End E
   <b>Figura 1.</b> Ventana de Control de Robot.
 </p>
 
-## Código
+# Código `control.py`
 
-### Llamado al Main
-
-Cada uno de los 6 botones de movimiento están conectados a los métodos del hilo de control:
-
-```python
-self.ui.pushButton.clicked.connect(  lambda: self.hilo_ctrl.mover("x", -DELTA))
-self.ui.pushButton_2.clicked.connect(lambda: self.hilo_ctrl.mover("x", +DELTA))
-self.ui.pushButton_4.clicked.connect(lambda: self.hilo_ctrl.mover("y", -DELTA))
-self.ui.pushButton_3.clicked.connect(lambda: self.hilo_ctrl.mover("y", +DELTA))
-self.ui.pushButton_5.clicked.connect(lambda: self.hilo_ctrl.mover("z", +DELTA))
-self.ui.pushButton_6.clicked.connect(lambda: self.hilo_ctrl.mover("z", -DELTA))
-...
-```
-
-<div align="center">
-
-| Botón          | Acción   | Método invocado          |
-|----------------|----------|--------------------------|
-| `Cuadrado`   | Mover −X | `mover("x", -DELTA)`     |
-| `Circulo` | Mover +X | `mover("x", +DELTA)`     |
-| `Triangulo` | Mover −Y | `mover("y", -DELTA)`     |
-| `Equis` | Mover +Y | `mover("y", +DELTA)`     |
-| `Flecha 1` | Mover +Z | `mover("z", +DELTA)`     |
-| `Flecha 2` | Mover −Z | `mover("z", -DELTA)`     |
-
-</div>
-
-### Variables base
+## 1. Variables base
 
 Primero se definen las variables base para el manejo del robot:
 
@@ -53,14 +26,14 @@ DELTA = 5                  # Desplazamiento (mm) por cada clic en un botón
 - **`SPEED`** y **`MVACC`**: definen qué tan rápido y con qué aceleración se desplaza el brazo.
 - **`DELTA`**: la cantidad de milímetros que avanza el End Effector cada vez que se presiona un botón.
 
-### Manejo de hilos y sincronización
+## 2. Manejo de hilos y sincronización
 
 Para evitar que la interfaz se congele mientras el robot ejecuta un movimiento, el control se realiza en un **hilo aparte** (`QThread`). Además, se utilizan mecanismos de sincronización (`QMutex` y `QWaitCondition`) para evitar conflictos cuando varios eventos intentan enviar comandos al robot al mismo tiempo:
 
 - **`QMutex`**: garantiza que solo un hilo a la vez modifique las variables compartidas.
 - **`QWaitCondition`**: mantiene al hilo dormido hasta que llega un nuevo comando.
 
-### Función `run()`
+## 3. Función `run()`
 
 Una vez definidas las variables base y los mecanismos de sincronización, se ejecuta la función `run()`, que es la que realiza propiamente el control del COBOT.
 
@@ -107,10 +80,34 @@ Funciona de la siguiente manera:
 
 De esta forma, el usuario puede mover manualmente el End Effector en pasos discretos de **5 mm** sobre cualquiera de los tres ejes, sin bloquear la interfaz gráfica y con manejo seguro de errores.
 
-## Codigo 
+# Integración con la interfaz `main.py`
 
-[control.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/control.py)
+Cada uno de los 6 botones de movimient, está conectado a métodos del hilo de control:
 
-## Video Demostrativo
+```python
+self.ui.pushButton.clicked.connect(  lambda: self.hilo_ctrl.mover("x", -DELTA))
+self.ui.pushButton_2.clicked.connect(lambda: self.hilo_ctrl.mover("x", +DELTA))
+self.ui.pushButton_4.clicked.connect(lambda: self.hilo_ctrl.mover("y", -DELTA))
+self.ui.pushButton_3.clicked.connect(lambda: self.hilo_ctrl.mover("y", +DELTA))
+self.ui.pushButton_5.clicked.connect(lambda: self.hilo_ctrl.mover("z", +DELTA))
+self.ui.pushButton_6.clicked.connect(lambda: self.hilo_ctrl.mover("z", -DELTA))
+...
+```
+
+<div align="center">
+
+| Botón          | Acción   | Método invocado          |
+|----------------|----------|--------------------------|
+| `pushButton`   | Mover −X | `mover("x", -DELTA)`     |
+| `pushButton_2` | Mover +X | `mover("x", +DELTA)`     |
+| `pushButton_4` | Mover −Y | `mover("y", -DELTA)`     |
+| `pushButton_3` | Mover +Y | `mover("y", +DELTA)`     |
+| `pushButton_5` | Mover +Z | `mover("z", +DELTA)`     |
+| `pushButton_6` | Mover −Z | `mover("z", -DELTA)`     |
+
+</div>
+
+# Resultados
+A continuación, se muestra un video con los resultados de esta función:
 
 [Ver video en YouTube](https://youtu.be/c9Hkz-vFOws)
