@@ -194,5 +194,14 @@ bt_control/etc   →  detener_camara() → para ambos hilos
 Antes de ver el video de resultados, es importante tomar en cuenta como se encuentran colocados los elementos los cuales se muestran en la Figura 1.
 
 
+<p align="center">
+  <img src="https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/dd717fbbd5fd0201962e1bd3b927680de3a4ae53/Images/evidencia.jpeg" width="700">
+</p>
+<p align="center">
+  <b>Figura 1.</b> Espacio de trabajo.
+</p>
 
 [Ver video en YouTube](https://youtu.be/0PdoeNe1Udw)
+
+## Codigo 
+[control.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/control.py)
