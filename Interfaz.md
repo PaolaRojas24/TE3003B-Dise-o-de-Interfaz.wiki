@@ -65,4 +65,54 @@ En la parte superior se presenta una sección de selección visual con tres opci
 El diseño general prioriza una distribución clara, accesible y modular, permitiendo una experiencia de usuario organizada para el control y supervisión de las distintas funcionalidades del sistema robótico.
 
 
-<h1>Código</h1>
+# Código
+
+Una vez finalizado el diseño visual en *Qt Designer*, el archivo `interfaz.ui`, que almacena la descripción de la interfaz en formato XML, fue convertido a código Python ejecutable mediante la herramienta `pyuic6`, incluida en el paquete de PyQt6. El comando utilizado fue el siguiente:
+
+```bash
+pyuic6 -x interfaz.ui -o interfaz.py
+```
+
+La bandera `-x` indica que se genere un bloque `if __name__ == "__main__"` al final del archivo, lo que permite ejecutar `interfaz.py` de forma independiente para previsualizar la ventana sin necesidad de `main.py`. La bandera `-o` especifica el nombre del archivo de salida.
+
+## Archivo `interfaz.py`
+
+El archivo `interfaz.py` contiene la clase `Ui_MainWindow`, que define y configura todos los elementos visuales de la aplicación. Su función es exclusivamente declarativa: no tiene conexiones entre botones y acciones, solo la construcción de los widgets y su disposición en pantalla.
+
+La clase expone dos métodos principales:
+
+- **`setupUi(MainWindow)`**: crea y posiciona todos los widgets dentro de la ventana. Aquí se definen geometrías, paletas de color, fuentes, íconos y estilos CSS mediante `setStyleSheet`. Es el método más extenso del archivo.
+- **`retranslateUi(MainWindow)`**: asigna los textos visibles de la interfaz — títulos, etiquetas y textos de botones — de forma separada al resto de la configuración. Esta separación facilita la internacionalización de la aplicación en caso de que se requiera en el futuro.
+
+Internamente, `setupUi` construye dos grandes bloques:
+
+- **Panel lateral** (`frame`): contiene el título "Menú" y los cuatro botones de navegación: *Control*, *Cámara*, *Dibujo* y *Trazo*, con su paleta de colores en tonos rosa y beige.
+- **Área principal** (`stackedWidget`): un widget de tipo `QStackedWidget` que apila las cuatro páginas funcionales: `p_control`, `p_camara`, `p_dibujo` y `p_trazo`, mostrando solo una a la vez según la navegación del usuario. Cada página contiene sus propios widgets, botones y etiquetas de estado, todos nombrados de forma descriptiva para facilitar su referencia desde `main.py`.
+
+## Archivo `main.py`
+
+`main.py` es el punto de entrada de la aplicación y contiene la clase `MainApp`, que hereda de `QMainWindow`. Su responsabilidad es conectar la interfaz visual definida en `interfaz.py` con los módulos de lógica que controlan el robot, la cámara y las trayectorias.
+
+Al inicializarse, `MainApp` instancia `Ui_MainWindow` y llama a `setupUi` para construir la ventana. A partir de ese momento actúa como intermediario entre los eventos del usuario, clics en botones, selección de archivos y los hilos de trabajo que operan en segundo plano.
+
+```python
+# ── Navegación del menú ──────────────────────────────────────
+        self.ui.bt_control.clicked.connect(lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.p_control))
+        self.ui.bt_camara.clicked.connect(self.iniciar_camara)
+        self.ui.bt_secuencia.clicked.connect(self.iniciar_secuencia)
+        self.ui.bt_dIbujo.clicked.connect( lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.p_dibujo))
+        self.ui.bt_trazo.clicked.connect(  lambda: self.ui.stackedWidget.setCurrentWidget(self.ui.p_trazo))
+```
+
+Cada módulo funcional del sistema tiene su propio hilo (`QThread`) importado desde un archivo independiente:
+
+- `HiloControl` desde `control.py`
+- `HiloCamara` y `HiloSecuencia` desde `camara.py`
+- `HiloDibujo` desde `dibujo.py`
+- `HiloTrazo` desde `trazo.py`
+
+El uso de hilos es fundamental para que las operaciones del robot, que pueden tardar varios segundos o minutos, no bloqueen la interfaz gráfica mientras se ejecutan. La comunicación entre los hilos y la UI se realiza exclusivamente a través de señales Qt (`pyqtSignal`), siguiendo el patrón recomendado por PyQt para entornos multihilo.
+
+Además de gestionar la navegación entre páginas mediante el `stackedWidget`, `main.py` se encarga de detener los hilos activos al cambiar de sección, por ejemplo, pausar la cámara al navegar a otra página y de liberar todos los recursos al cerrar la aplicación a través del método `closeEvent`.
+
+El detalle de cómo `main.py` interactúa con cada módulo específico se describe en las páginas correspondientes a cada función.
