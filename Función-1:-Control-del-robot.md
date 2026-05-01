@@ -13,7 +13,7 @@ La primera función de la interfaz es el manejo manual de la posición del End E
 
 ### Llamado al Main
 
-Cada uno de los 6 botones de movimient, está conectado a métodos del hilo de control:
+Cada uno de los 6 botones de movimiento están conectados a los métodos del hilo de control:
 
 ```python
 self.ui.pushButton.clicked.connect(  lambda: self.hilo_ctrl.mover("x", -DELTA))
