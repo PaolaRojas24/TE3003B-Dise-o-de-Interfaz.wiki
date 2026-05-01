@@ -29,12 +29,12 @@ self.ui.pushButton_6.clicked.connect(lambda: self.hilo_ctrl.mover("z", -DELTA))
 
 | Botón          | Acción   | Método invocado          |
 |----------------|----------|--------------------------|
-| `pushButton`   | Mover −X | `mover("x", -DELTA)`     |
-| `pushButton_2` | Mover +X | `mover("x", +DELTA)`     |
-| `pushButton_4` | Mover −Y | `mover("y", -DELTA)`     |
-| `pushButton_3` | Mover +Y | `mover("y", +DELTA)`     |
-| `pushButton_5` | Mover +Z | `mover("z", +DELTA)`     |
-| `pushButton_6` | Mover −Z | `mover("z", -DELTA)`     |
+| `Cuadrado`   | Mover −X | `mover("x", -DELTA)`     |
+| `Circulo` | Mover +X | `mover("x", +DELTA)`     |
+| `Triangulo` | Mover −Y | `mover("y", -DELTA)`     |
+| `Equis` | Mover +Y | `mover("y", +DELTA)`     |
+| `Flecha 1` | Mover +Z | `mover("z", +DELTA)`     |
+| `Flecha 2` | Mover −Z | `mover("z", -DELTA)`     |
 
 </div>
 
