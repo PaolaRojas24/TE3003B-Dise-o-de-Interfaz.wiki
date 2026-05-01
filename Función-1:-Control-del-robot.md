@@ -109,7 +109,7 @@ self.ui.pushButton_6.clicked.connect(lambda: self.hilo_ctrl.mover("z", -DELTA))
 
 # Codigo
 
-[control.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/control.py)
+[control.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/control.py#L49)
 
 # Resultados
 A continuación, se muestra un video con los resultados de esta función:
