@@ -136,7 +136,60 @@ La matriz de rotación R se determinó analizando el mapeo físico de ejes: se m
 - Se sumó la diferencia como offset al vector t.
 - Se repitió hasta que la diferencia fue menor a 5 mm.
 
+# Integración con la interfaz `main.py`
 
+`main.py` integra el módulo de cámara a través de dos hilos y tres métodos principales.
+
+### Importación
+
+```python
+from camara import HiloCamara, HiloSecuencia
+```
+
+
+### Estado en `__init__`
+
+```python
+self.hilo_cam = None   # feed de video simple
+self.hilo_seq = None   # secuencia automática con robot
+```
+
+Los botones del menú conectan los métodos correspondientes:
+
+```python
+self.ui.bt_camara.clicked.connect(self.iniciar_camara)
+self.ui.bt_secuencia.clicked.connect(self.iniciar_secuencia)
+
+# Al navegar a otra página se detiene la cámara
+self.ui.bt_control.clicked.connect(self.detener_camara)
+self.ui.bt_dIbujo.clicked.connect(self.detener_camara)
+self.ui.bt_trazo.clicked.connect(self.detener_camara)
+```
+
+### Flujo de ejecución
+
+**1. `iniciar_camara()`** — arranca `HiloCamara`, que solo captura y emite frames. No conecta el robot. Se usa para previsualizar la cámara sin ejecutar la secuencia.
+
+**2. `iniciar_secuencia()`** — detiene el feed simple (si está corriendo), deshabilita el botón para evitar doble arranque, e instancia `HiloSecuencia`. Conecta tres señales:
+- `frame_listo` → `actualizar_frame()`: muestra el frame anotado en el `QLabel` de la interfaz.
+- `estado_actualizado` → `lbl_estado_cam.setText()`: actualiza el texto de estado en pantalla con mensajes como `"⏳ Moviendo a Triángulo…"` o `"✔ Cuadrado listo"`.
+- `terminado` → `secuencia_terminada()`: reactiva el botón y reanuda el feed simple.
+
+**3. `detener_camara()`** — llama a `.detener()` y `.wait()` en ambos hilos si están corriendo, y los pone a `None`. También se llama en `closeEvent` para asegurar un cierre limpio.
+
+**4. `actualizar_frame(imagen)`** — recibe el `QImage` emitido por cualquiera de los dos hilos y lo escala al tamaño del `lbl_camara` manteniendo la proporción.
+
+---
+
+### Diagrama de estados
+
+```
+bt_camara        →  HiloCamara  →  frame_listo  →  actualizar_frame()
+bt_secuencia     →  HiloSecuencia →  frame_listo  →  actualizar_frame()
+                                  →  estado_actualizado → lbl_estado_cam
+                                  →  terminado   →  secuencia_terminada()
+bt_control/etc   →  detener_camara() → para ambos hilos
+```
 
 <h1>Resultados</h1>
 
