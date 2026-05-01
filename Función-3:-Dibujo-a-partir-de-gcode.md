@@ -11,6 +11,8 @@ Su flujo completo de uso es el siguiente:
 
 # Archivo `dibujo.py`
 
+[dibujo.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/dibujo.py)
+
 Este archivo encapsula toda la comunicación con el cobot dentro de un `QThread`, lo que permite que el robot opere en segundo plano sin bloquear la interfaz.
 
 ## 1. Imports y configuración
