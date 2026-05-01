@@ -1,4 +1,4 @@
-Esta función permite al usuario cargar un archivo G-code (`.gnc` o `.ngc`) desde la interfaz gráfica y ejecutar el dibujo de forma automática con el cobot **Lite6 de UFACTORY**, conectado por Ethernet. La lógica está distribuida en dos archivos: `dibujo.py`, que contiene toda la interacción con el robot, y `main.py`, que maneja la interfaz gráfica y conecta los eventos del usuario con la lógica del robot.
+Esta función permite al usuario cargar un archivo G-code desde la interfaz gráfica y ejecutar el dibujo de forma automática con el cobot **Lite6 de UFACTORY**, conectado por Ethernet. La lógica está distribuida en dos archivos: `dibujo.py`, que contiene toda la interacción con el robot, y `main.py`, que maneja la interfaz gráfica y conecta los eventos del usuario con la lógica del robot.
 
 Su flujo completo de uso es el siguiente:
 
@@ -307,14 +307,14 @@ Para esta demostración, se utilizó un archivo G-code generado en Inkscape a pa
 <p align="center">
   <img src="https://github.com/PaolaRojas24/TE3003B/blob/main/Images/baymax.jpg" width="400"/>
 </p>
-<p align="center"><em>Figura #. Imagen de referencia utilizada como base para generar el archivo G-code en Inkscape.</em></p>
+<p align="center"><em>Figura 1. Imagen de referencia utilizada como base para generar el archivo G-code en Inkscape.</em></p>
 
-La Figura # muestra el resultado final del dibujo realizado por el Lite6 sobre papel, siguiendo las coordenadas extraídas del archivo G-code. El trazado conserva con fidelidad la forma general de la imagen de referencia.
+La Figura 2 muestra el resultado final del dibujo realizado por el Lite6 sobre papel, siguiendo las coordenadas extraídas del archivo G-code. El trazado conserva con fidelidad la forma general de la imagen de referencia.
 
 <p align="center">
   <img src="https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Images/baymax.jpeg" width="400"/>
 </p>
-<p align="center"><em>Figura #. Dibujo realizado por el Lite6 a partir del archivo G-code generado.</em></p>
+<p align="center"><em>Figura 2. Dibujo realizado por el Lite6 a partir del archivo G-code generado.</em></p>
 
 Para ver la interacción completa entre la interfaz y el movimiento del Lite6, incluyendo el proceso de ajuste de altura y la ejecución del dibujo en tiempo real, se puede consultar el siguiente video:
 
