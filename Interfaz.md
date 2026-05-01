@@ -2,7 +2,7 @@
 
 La interfaz fue diseñada pensando en permitir la interacción y control del brazo robótico **Lite6 de UFactory** mediante una plataforma gráfica intuitiva desarrollada en  _QT5 Designer_ con el fin de integrar paginas para la ejecución de tareas de manipulación del robot, dibujo y visión artificial. Su diseño está dividido en módulos funcionales que facilitan la navegación y organización de las distintas operaciones requeridas. Además cuenta con una estética en tonos pastel, principalmente rosa y beige.
 
-Todas las ventanas cuentan con un área principal, con fondo beige claro. Además,de que en la parte izquierda se encuentra un panel lateral de navegación con el título “Menú” en la parte superior. Debajo aparecen los cuatro botones principales:
+Todas las ventanas cuentan con un área principal, con fondo beige claro. Además de que, en la parte izquierda se encuentra un panel lateral de navegación con el título “Menú” en la parte superior. Debajo aparecen los cuatro botones principales:
 
 - Control
 - Cámara
