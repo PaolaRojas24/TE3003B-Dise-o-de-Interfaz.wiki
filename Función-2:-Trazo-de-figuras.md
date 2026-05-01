@@ -11,6 +11,8 @@ Su flujo completo de uso es el siguiente:
 
 # Archivo `trazo.py`
 
+[trazo.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/trazo.py)
+
 Este archivo encapsula la generación de trayectorias geométricas y toda la comunicación con el cobot dentro de un `QThread`, permitiendo que el robot opere en segundo plano sin bloquear la interfaz. El sistema de ajuste de altura es idéntico al de `dibujo.py`, reutilizando el mismo patrón de `QMutex` y `QWaitCondition`.
 
 ## 1. Imports y configuración
