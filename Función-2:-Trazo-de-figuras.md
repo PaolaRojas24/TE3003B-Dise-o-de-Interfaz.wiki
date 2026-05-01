@@ -1,4 +1,4 @@
-Esta función permite al usuario seleccionar una de tres figuras geométricas — cuadrado, triángulo equilátero o círculo — desde la interfaz gráfica, y ordenar al cobot **Lite6 de UFACTORY** que la trace sobre papel de forma automática. A diferencia de la función de dibujo por G-code, aquí las trayectorias no provienen de un archivo externo sino que se calculan matemáticamente en tiempo de ejecución a partir de las dimensiones definidas en el código. La lógica está distribuida en dos archivos: `trazo.py`, que contiene la generación de trayectorias y la comunicación con el robot, y `main.py`, que gestiona la interfaz y conecta las acciones del usuario con el hilo del robot.
+Esta función permite al usuario seleccionar una de tres figuras geométricas: cuadrado, triángulo equilátero o círculo, desde la interfaz gráfica, y ordenar al cobot **Lite6 de UFACTORY** que la trace sobre papel de forma automática. A diferencia de la función de dibujo por G-code, aquí las trayectorias no provienen de un archivo externo sino que se calculan matemáticamente en tiempo de ejecución a partir de las dimensiones definidas en el código. La lógica está distribuida en dos archivos: `trazo.py`, que contiene la generación de trayectorias y la comunicación con el robot, y `main.py`, que gestiona la interfaz y conecta las acciones del usuario con el hilo del robot.
 
 Su flujo completo de uso es el siguiente:
 
@@ -236,8 +236,6 @@ self.terminado.emit()
 
 Al completar el trazado, el robot sube 50 mm, regresa a home y se desconecta. La señal `terminado` notifica a la UI para rehabilitar los botones de selección de figura y permitir un nuevo ciclo.
 
----
-
 # Integración con la interfaz `main.py`
 
 La integración de la función de trazo en `main.py` sigue exactamente el mismo patrón que la función de dibujo. La diferencia principal es que aquí existe una etapa previa de selección de figura antes de conectar el robot, y que los tres botones de figura (`pushButton_8`, `pushButton_9`, `pushButton_10`) participan activamente en el flujo.
@@ -352,16 +350,14 @@ def trazo_error(self, msg):
 
 En caso de error, además de mostrar el `QMessageBox` con el detalle de la excepción, se rehabilitan los botones de figura para que el usuario pueda seleccionar de nuevo y reintentar sin cerrar la aplicación.
 
----
-
 # Resultados
 
-La función fue probada con las tres figuras disponibles. La Figura # muestra un ejemplo del resultado obtenido con el Lite6 trazando sobre papel, donde se puede apreciar la precisión del trazado geométrico generado a partir de las coordenadas calculadas en `trazo.py`.
+La función fue probada con las tres figuras disponibles. La Figura 1 muestra un ejemplo del resultado obtenido con el Lite6 trazando sobre papel, donde se puede apreciar la precisión del trazado geométrico generado a partir de las coordenadas calculadas en `trazo.py`.
 
 <p align="center">
   <img src="https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Images/figuras.jpeg" width="400"/>
 </p>
-<p align="center"><em>Figura #. Figuras trazadas por el Lite6 mediante coordenadas calculadas geométricamente.</em></p>
+<p align="center"><em>Figura 1. Figuras trazadas por el Lite6 mediante coordenadas calculadas geométricamente.</em></p>
 
 Para ver la interacción completa entre la interfaz y el movimiento del Lite6, incluyendo el proceso de selección de figura, ajuste de altura y ejecución del trazo en tiempo real, se puede consultar el siguiente video:
 
