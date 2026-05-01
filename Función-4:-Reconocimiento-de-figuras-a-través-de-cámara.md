@@ -203,5 +203,5 @@ Antes de ver el video de resultados, es importante tomar en cuenta como se encue
 
 [Ver video en YouTube](https://youtu.be/0PdoeNe1Udw)
 
-## Codigo 
-[control.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/control.py)
+## Código 
+[camara.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/camara.py)
