@@ -125,7 +125,7 @@ La condición de 5 frames consecutivos antes de ejecutar el movimiento evita fal
 |Señal: error | Emitida ante cualquier excepción.|
 |Método: detener() | Interrumpe el bucle limpiamente.|
 
-## Calibráción
+## Calibración
 
 Se usó el script en python con 14 imágenes de un tablero de ajedrez de 7×5 cuadros (40 mm cada uno). El error de reproyección obtenido fue 0.088 px, clasificado como BUENA calibración. Los parámetros obtenidos (fx, fy, cx, cy, dist) se guardan en NuevaCalibracion.yaml y se leen manualmente en la sección de configuración del módulo.
 
