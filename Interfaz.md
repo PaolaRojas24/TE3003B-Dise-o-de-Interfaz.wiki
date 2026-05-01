@@ -16,15 +16,26 @@ En la parte inferior izquierda aparece un icono grande de un brazo robótico est
 
 
 <p align="center">
-  <img src="https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/23f70210a3f4516f0cfbf333191b9fb56f8afd15/Images/control.png" width="350">
+  <img src="https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/23f70210a3f4516f0cfbf333191b9fb56f8afd15/Images/control.png" width="500">
 </p>
 <p align="center">
-  <b>Figura 1.</b> Imagen original.
+  <b>Figura 1.</b> Ventana uno.
 </p>
 
-Dentro de la interfaz, el usuario puede controlar el robot en un espacio tridimensional mediante comandos de desplazamiento manual utilizando botones direccionales o ingresando coordenadas específicas. Para el movimiento por coordenadas, el sistema contempla la validación de trayectorias, considerando restricciones del espacio de trabajo y prevención de colisiones con la propia estructura del robot.
+Para la segunda pantalla, como se muestra en la Figura 2, se implementa el reconocimiento visual y ejecución automática de secuencias. En la sección principal se encuentra la transmisión en tiempo real de la cámara, enfocando la superficie de trabajo que contiene tres figuras geométricas, donde se muestra un indicador de estado con el mensaje “Secuencia completa”, confirmando cuando la secuencia ha sido ejecutada exitosamente.
 
-Adicionalmente, se incluye un módulo de dibujo automatizado que permite seleccionar figuras geométricas predefinidas, como:
+Para iniciar el programa, se incluye un botón de acción “Iniciar secuencia”, el cual permite ejecutar la rutina automática para posicionar el robot sobre cada figura siguiendo el orden predefinido. En la parte inferior izquierda se presenta un acceso visual asociado al uso de cámara, reforzando la funcionalidad principal de este módulo.
+
+<p align="center">
+  <img src="https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/23f70210a3f4516f0cfbf333191b9fb56f8afd15/Images/camara.png" width="500">
+</p>
+<p align="center">
+  <b>Figura 1.</b> Ventana dos.
+</p>
+
+
+
+Para la segunda ventana, se incluye un módulo de dibujo automatizado que permite seleccionar figuras geométricas predefinidas, como:
 - Cuadrado de 5 cm de lado
 - Triángulo equilátero de 5 cm de lado
 - Círculo de 5 cm de diámetro
