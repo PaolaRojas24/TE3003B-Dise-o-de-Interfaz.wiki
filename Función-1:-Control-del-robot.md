@@ -24,7 +24,6 @@ self.ui.pushButton_5.clicked.connect(lambda: self.hilo_ctrl.mover("z", +DELTA))
 self.ui.pushButton_6.clicked.connect(lambda: self.hilo_ctrl.mover("z", -DELTA))
 ...
 ```
-<p align="center">
 
 | Botón          | Acción   | Método invocado          |
 |----------------|----------|--------------------------|
@@ -35,7 +34,6 @@ self.ui.pushButton_6.clicked.connect(lambda: self.hilo_ctrl.mover("z", -DELTA))
 | `pushButton_5` | Mover +Z | `mover("z", +DELTA)`     |
 | `pushButton_6` | Mover −Z | `mover("z", -DELTA)`     |
 
-<p align="center">
 
 ### Variables base
 
