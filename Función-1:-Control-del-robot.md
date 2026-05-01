@@ -23,8 +23,8 @@ self.ui.pushButton_3.clicked.connect(lambda: self.hilo_ctrl.mover("y", +DELTA))
 self.ui.pushButton_5.clicked.connect(lambda: self.hilo_ctrl.mover("z", +DELTA))
 self.ui.pushButton_6.clicked.connect(lambda: self.hilo_ctrl.mover("z", -DELTA))
 ...
-<p align="center">
 ```
+<p align="center">
 
 | Botón          | Acción   | Método invocado          |
 |----------------|----------|--------------------------|
