@@ -77,6 +77,8 @@ La bandera `-x` indica que se genere un bloque `if __name__ == "__main__"` al fi
 
 ## Archivo `interfaz.py`
 
+[interfaz.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/interfaz.py)
+
 El archivo `interfaz.py` contiene la clase `Ui_MainWindow`, que define y configura todos los elementos visuales de la aplicación. Su función es exclusivamente declarativa: no tiene conexiones entre botones y acciones, solo la construcción de los widgets y su disposición en pantalla.
 
 La clase expone dos métodos principales:
@@ -90,6 +92,8 @@ Internamente, `setupUi` construye dos grandes bloques:
 - **Área principal** (`stackedWidget`): un widget de tipo `QStackedWidget` que apila las cuatro páginas funcionales: `p_control`, `p_camara`, `p_dibujo` y `p_trazo`, mostrando solo una a la vez según la navegación del usuario. Cada página contiene sus propios widgets, botones y etiquetas de estado, todos nombrados de forma descriptiva para facilitar su referencia desde `main.py`.
 
 ## Archivo `main.py`
+
+[main.py](https://github.com/PaolaRojas24/TE3003B-Dise-o-de-Interfaz/blob/main/Python/main.py)
 
 `main.py` es el punto de entrada de la aplicación y contiene la clase `MainApp`, que hereda de `QMainWindow`. Su responsabilidad es conectar la interfaz visual definida en `interfaz.py` con los módulos de lógica que controlan el robot, la cámara y las trayectorias.
 
